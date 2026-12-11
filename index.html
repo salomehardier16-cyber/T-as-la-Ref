@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>t’as la réf ?</title>
+<meta name="claude:search" content="Application de culture générale pour les 18-30 ans : une leçon par jour avec un quiz de 3 questions, série de jours, points, six matières en couleur (histoire, sciences, géographie, arts, littérature, sport) et Neuro, la mascotte cerveau. Style autocollant : contours épais, ombres dures, fond nude, mode clair et sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EADBCB;--surface:#F6EBDF;--ink:#2B1D2E;--muted:#6B5560;--line:#2B1D2E;--shadow:#2B1D2E;--on-color:#2B1D2E;
+  --histoire:#FFB43A;--sciences:#35C9B0;--geo:#5B9DFF;--arts:#FF6FA8;--litterature:#A98BFF;--sport:#FF7A5C;--brain:#FF9EC0;
+  --stroke:3px;--radius:18px;--offset:4px;
+  --font-title:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D1620;--surface:#2B2230;--ink:#F6E9DD;--muted:#BFA9B5;--line:#F0DFCF;--shadow:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1D1620;--surface:#2B2230;--ink:#F6E9DD;--muted:#BFA9B5;--line:#F0DFCF;--shadow:#000;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
+#app{max-width:480px;margin:0 auto;padding:20px 18px 120px}
+h1,h2,h3{font-family:var(--font-title);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:2rem;margin:12px 0 14px}h2{font-size:1.6rem}h3{font-size:1.15rem}
+p{margin:0 0 16px;font-size:1.2rem;line-height:1.55}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--geo);outline-offset:3px}
+.mu{color:var(--muted);font-size:.95rem;font-weight:600}
+.card{background:var(--surface);border:var(--stroke) solid var(--line);border-radius:var(--radius);box-shadow:var(--offset) var(--offset) 0 var(--shadow);padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 1.35rem var(--font-title)}
+.logo svg{width:38px;height:38px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;color:var(--on-color);border:var(--stroke) solid var(--line);border-radius:999px;padding:4px 14px 4px 8px;background:var(--surface)}
+.chip svg.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip svg.mini{width:22px;height:22px}
+.btn{display:block;width:100%;font:800 1.05rem var(--font-title);color:var(--on-color);background:var(--histoire);border:var(--stroke) solid var(--line);border-radius:999px;padding:14px 26px;margin-top:14px;box-shadow:var(--offset) var(--offset) 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(var(--offset),var(--offset));box-shadow:0 0 0 var(--shadow)}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn.fit{display:inline-block;width:auto}
+.msg{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.msg svg{width:92px;height:92px;flex:none}
+.bubble{background:var(--surface);border:var(--stroke) solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;font-size:1.02rem;line-height:1.35}
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:var(--on-color)}
+.hero h2{font-size:1.7rem}.hero .mu{color:var(--on-color)}
+.bento{display:flex;gap:14px;margin-top:16px}
+.bc{flex:1;color:var(--on-color);display:flex;flex-direction:column;gap:8px;padding:16px}
+.bc .mu{color:var(--on-color)}
+.bn{font:800 1.6rem var(--font-title)}
+.dts{display:flex;gap:5px;flex-wrap:wrap}
+.dt{width:13px;height:13px;border-radius:50%;border:2px solid var(--on-color)}.dt.on{background:var(--on-color)}
+.progress{height:20px;border:var(--stroke) solid var(--line);border-radius:999px;background:var(--bg);overflow:hidden;flex:1}
+.progress div{height:100%;border-right:var(--stroke) solid var(--line);background:var(--sciences)}
+.bc .progress{background:rgba(255,255,255,.4);border-color:var(--on-color)}
+.bc .progress div{background:var(--on-color);border:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tg{background:var(--surface);color:var(--ink);border:var(--stroke) solid var(--line);border-radius:999px;padding:7px 15px;font:800 .95rem var(--font-title)}
+.tg[aria-pressed="true"]{color:var(--on-color);box-shadow:3px 3px 0 var(--shadow)}
+.ls{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:14px;color:var(--ink)}
+.tile{flex:none;width:56px;height:56px;border-radius:16px;border:var(--stroke) solid var(--line);display:grid;place-items:center;color:var(--on-color)}
+.tile svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ls b{font:800 1.1rem var(--font-title);display:block;line-height:1.2}
+.pr{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700}
+.pr .nm{width:96px}
+.seg{display:inline-flex;border:var(--stroke) solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;padding:10px 16px;font:800 1rem var(--font-title)}
+.seg button+button{border-left:var(--stroke) solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--arts);color:var(--on-color)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:var(--surface);border-top:var(--stroke) solid var(--line);display:flex;justify-content:space-around;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{border:var(--stroke) solid transparent;background:none;border-radius:16px;padding:6px 18px;display:flex;flex-direction:column;align-items:center;gap:1px;font:700 .8rem var(--font-body)}
+nav button.on{background:var(--arts);color:var(--on-color);border-color:var(--line)}
+.back{background:none;border:0;font:800 1.05rem var(--font-title);color:var(--muted);padding:0;margin-bottom:16px}
+.answer{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font:600 1.1rem var(--font-body);color:var(--ink);background:var(--surface);border:var(--stroke) solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.answer.ok{background:var(--sciences);color:var(--on-color);box-shadow:var(--offset) var(--offset) 0 var(--shadow)}
+.answer.ko{background:var(--sport);color:var(--on-color);box-shadow:var(--offset) var(--offset) 0 var(--shadow)}
+.fb{font-weight:700;font-size:1.05rem;color:var(--on-color);margin-top:4px}
+.center{text-align:center;padding-top:30px}
+.pop{display:inline-block;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.pop{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-histoire" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol>
+<symbol id="i-sciences" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3M8 15h8"/></symbol>
+<symbol id="i-geo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"/></symbol>
+<symbol id="i-arts" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a4 4 0 0 0 4-4c0-5-4.5-10-9-10z"/><circle cx="8" cy="10" r=".8"/><circle cx="12" cy="7.5" r=".8"/><circle cx="16" cy="10" r=".8"/></symbol>
+<symbol id="i-litterature" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M9 8h6"/></symbol>
+<symbol id="i-sport" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 4 4 4M16 6h4c0 3-1 4-4 4M12 14v4M8 21h8M10 18h4"/></symbol>
+<symbol id="brain" viewBox="0 0 120 120"><g stroke="var(--line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 98v10M72 98v10" fill="none"/><path d="M60 16c-7-8-22-5-24 7-12 0-19 12-13 23-8 8-4 22 8 26 3 11 17 14 25 6 8 8 22 5 25-6 12-4 16-18 8-26 6-11-1-23-13-23-2-12-17-15-16-7z" fill="var(--brain)"/><path d="M60 22c-5 9 5 14 0 22s5 14 0 22" fill="none" stroke-width="3"/><path d="M36 40c6 0 9 4 8 9M84 40c-6 0-9 4-8 9M34 70c5-1 8 1 9 5M86 70c-5-1-8 1-9 5" fill="none" stroke-width="3"/></g></symbol>
+</svg>
+<div id="app"></div>
+<script>
+var T={h:["Histoire","histoire"],s:["Sciences","sciences"],g:["Géographie","geo"],a:["Arts","arts"],l:["Littérature","litterature"],p:["Sport","sport"]};
+var F=["Les pieuvres ont trois cœurs et du sang bleu.","Sur Vénus, un jour dure plus longtemps qu’une année.","La tour Eiffel peut grandir d’une quinzaine de centimètres en été, car le métal se dilate.","Le Louvre est le musée le plus visité au monde.","Bien conservé, le miel peut rester comestible pendant des siècles."];
+var FACE={
+happy:'<use href="#brain"/><g fill="#2B1D2E"><ellipse cx="47" cy="62" rx="5" ry="6.5"/><ellipse cx="73" cy="62" rx="5" ry="6.5"/></g><g fill="#fff"><circle cx="48.5" cy="60" r="1.8"/><circle cx="74.5" cy="60" r="1.8"/></g><circle cx="38" cy="75" r="5" fill="#FF6FA8" opacity=".7"/><circle cx="82" cy="75" r="5" fill="#FF6FA8" opacity=".7"/><path d="M50 74q10 10 20 0" fill="none" stroke="#2B1D2E" stroke-width="4" stroke-linecap="round"/>',
+party:'<path d="M22 62L8 40M98 62l14-22" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><use href="#brain"/><path d="M40 62q7-9 14 0M66 62q7-9 14 0" fill="none" stroke="#2B1D2E" stroke-width="4" stroke-linecap="round"/><path d="M48 72q12 0 24 0q-2 13-12 13t-12-13z" fill="#2B1D2E" stroke="#2B1D2E" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="20" r="3" fill="var(--histoire)"/><circle cx="108" cy="22" r="3" fill="var(--sciences)"/><circle cx="100" cy="8" r="2.5" fill="var(--arts)"/>',
+oops:'<use href="#brain"/><g fill="#2B1D2E"><ellipse cx="47" cy="63" rx="5" ry="6"/><ellipse cx="73" cy="63" rx="5" ry="6"/></g><path d="M38 50l14 3M82 50l-14 3" stroke="#2B1D2E" stroke-width="3.5" stroke-linecap="round"/><path d="M52 78q8-5 16 0" fill="none" stroke="#2B1D2E" stroke-width="4" stroke-linecap="round"/>'};
+function neuro(m,s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 120 120" role="img" aria-label="Neuro, la mascotte cerveau">'+FACE[m]+'</svg>'}
+function ico(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+k+'"/></svg>'}
+function col(t){return 'var(--'+T[t][1]+')'}
+var L=[{"id":1,"t":"h","ti":"La Révolution française","l":"Le 14 juillet 1789, le peuple de Paris prend la Bastille, symbole du pouvoir royal. Quelques semaines plus tard, la Déclaration des droits de l’homme et du citoyen proclame que tous naissent libres et égaux en droits. En 1792, la monarchie est abolie et la République naît.","q":[["En quelle année la Bastille est-elle prise ?",["1789","1799","1815"]],["Quel texte proclame la liberté et l’égalité en droits ?",["La Déclaration des droits de l’homme et du citoyen","Le Code civil","La Magna Carta"]],["Qu’est-ce qui est aboli en 1792 ?",["La monarchie","L’esclavage en France métropolitaine","L’impôt"]]]},{"id":2,"t":"h","ti":"La Seconde Guerre mondiale","l":"Elle commence en 1939, quand l’Allemagne nazie envahit la Pologne. Le 6 juin 1944, le Débarquement allié a lieu en Normandie. La guerre s’achève en Europe le 8 mai 1945, et plus tard en 1945 dans le Pacifique.","q":[["Quelle année débute la guerre ?",["1939","1936","1941"]],["Où a lieu le Débarquement de 1944 ?",["En Normandie","En Bretagne","En Provence"]],["Quand la guerre prend-elle fin en Europe ?",["Le 8 mai 1945","Le 11 novembre 1945","Le 14 juillet 1944"]]]},{"id":3,"t":"s","ti":"L’ADN","l":"L’ADN est la molécule qui porte l’information génétique de tous les êtres vivants. Sa structure en double hélice a été décrite en 1953 par Watson et Crick, grâce notamment aux images de Rosalind Franklin. Son « alphabet » ne compte que 4 lettres : A, T, C et G.","q":[["Quelle forme a l’ADN ?",["Une double hélice","Un cercle plat","Une seule chaîne droite"]],["Combien de « lettres » compose l’alphabet de l’ADN ?",["4","2","26"]],["En quelle année sa structure a-t-elle été décrite ?",["1953","1905","1989"]]]},{"id":4,"t":"s","ti":"Le système solaire","l":"Notre système compte 8 planètes. Mercure est la plus proche du Soleil, Neptune la plus lointaine. Jupiter est la plus grosse de toutes. La lumière du Soleil met environ 8 minutes pour atteindre la Terre.","q":[["Combien y a-t-il de planètes ?",["8","9","12"]],["Quelle est la plus grosse planète ?",["Jupiter","Saturne","Neptune"]],["Combien de temps la lumière du Soleil met-elle pour arriver sur Terre ?",["Environ 8 minutes","Environ 8 secondes","Environ 8 heures"]]]},{"id":5,"t":"g","ti":"Planète bleue","l":"Environ 71 % de la surface de la Terre est recouverte d’eau. Le Pacifique est le plus grand océan, plus vaste que toutes les terres émergées réunies. Le point culminant du globe est l’Everest, dans l’Himalaya, à 8 849 mètres.","q":[["Quel est le plus grand océan ?",["Le Pacifique","L’Atlantique","L’océan Indien"]],["Quelle part de la Terre est couverte d’eau ?",["Environ 71 %","Environ 50 %","Environ 90 %"]],["Dans quelle chaîne se trouve l’Everest ?",["L’Himalaya","Les Andes","Les Alpes"]]]},{"id":6,"t":"g","ti":"L’Union européenne","l":"L’Union européenne compte 27 États membres depuis le départ du Royaume-Uni en 2020. Les billets et pièces en euros circulent depuis 2002. Le Parlement européen a son siège officiel à Strasbourg, en France.","q":[["Combien d’États comptent l’UE aujourd’hui ?",["27","28","15"]],["Depuis quand circulent les billets en euros ?",["2002","1992","2012"]],["Où est le siège officiel du Parlement européen ?",["Strasbourg","Bruxelles","Luxembourg"]]]},{"id":7,"t":"a","ti":"La Renaissance","l":"Ce mouvement naît en Italie au XVe siècle et remet l’humain et l’Antiquité à l’honneur. Léonard de Vinci peint la Joconde, aujourd’hui au Louvre. Michel-Ange peint le plafond de la chapelle Sixtine, à Rome.","q":[["Dans quel pays naît la Renaissance ?",["L’Italie","La France","L’Espagne"]],["Qui a peint la Joconde ?",["Léonard de Vinci","Michel-Ange","Raphaël"]],["Qui a peint le plafond de la chapelle Sixtine ?",["Michel-Ange","Léonard de Vinci","Botticelli"]]]},{"id":8,"t":"a","ti":"Bach, Mozart, Beethoven","l":"Bach est le grand nom de la musique baroque. Mozart, Autrichien mort à 35 ans, a écrit plus de 600 œuvres. Beethoven, allemand, a perdu peu à peu l’ouïe, mais a composé sa 9e symphonie, dont l’« Ode à la joie » est devenue l’hymne européen.","q":[["De quelle œuvre vient l’hymne européen ?",["La 9e symphonie de Beethoven","La Petite musique de nuit","Les Quatre Saisons"]],["Quelle est la nationalité de Mozart ?",["Autrichienne","Italienne","Française"]],["Qu’a perdu peu à peu Beethoven ?",["L’ouïe","La vue","La voix"]]]},{"id":11,"t":"l","ti":"Victor Hugo","l":"Victor Hugo (1802-1885) est l’un des plus grands écrivains français. Il publie Notre-Dame de Paris en 1831 et Les Misérables en 1862. Exilé sous Napoléon III, il rentre en France en 1870. À sa mort, il a droit à des funérailles nationales et repose au Panthéon.","q":[["Quel roman de Hugo se déroule autour d’une cathédrale parisienne ?",["Notre-Dame de Paris","Germinal","Le Rouge et le Noir"]],["En quelle année paraissent Les Misérables ?",["1862","1789","1920"]],["Où repose Victor Hugo ?",["Au Panthéon","À Notre-Dame","Au château de Versailles"]]]},{"id":12,"t":"p","ti":"Les Jeux olympiques","l":"Les Jeux olympiques modernes renaissent en 1896 à Athènes, grâce au Français Pierre de Coubertin. Chaque édition d’été a lieu tous les quatre ans, et les Jeux d’hiver alternent avec elle. Paris les a accueillis en 1900, en 1924 et en 2024.","q":[["Où ont lieu les premiers Jeux modernes, en 1896 ?",["À Athènes","À Rome","À Paris"]],["Qui est à l’origine de leur renaissance ?",["Pierre de Coubertin","Jules Rimet","Michel Platini"]],["Tous les combien d’années a lieu une édition d’été ?",["Tous les 4 ans","Tous les 2 ans","Tous les 5 ans"]]]}];
+function fresh(){return {streak:0,last:0,xp:0,seq:0,doneDay:0,done:{},days:[]}}
+var st=null;
+try{st=JSON.parse(localStorage.getItem("tlr3")||"null")}catch(e){}
+st=st||fresh();
+function save(){try{localStorage.setItem("tlr3",JSON.stringify(st))}catch(e){}}
+var theme="auto";
+try{theme=localStorage.getItem("tasalaref-theme")||"auto"}catch(e){}
+document.documentElement.setAttribute("data-theme",theme);
+function setTheme(v){theme=v;document.documentElement.setAttribute("data-theme",v);try{localStorage.setItem("tasalaref-theme",v)}catch(e){}prof()}
+function day(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
+function streak(){return st.last>=day()-1?st.streak:0}
+function lvl(){return Math.floor(st.xp/100)+1}
+var app=document.getElementById("app"),tab="home",flt="all",fi=0,cur=null,isD=true,Q=[],qi=0,score=0,picked=-1,conf=false;
+var NV=[["home","Accueil","M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],["disc","Découvrir","M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"],["prof","Profil","M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0"]];
+function nav(){return '<nav>'+NV.map(function(n){return '<button'+(tab===n[0]?' class="on" aria-current="page"':'')+' onclick="go(\''+n[0]+'\')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+n[2]+'"/></svg>'+n[1]+'</button>'}).join("")+'</nav>'}
+function show(h,n){app.innerHTML=h+(n?nav():"");window.scrollTo(0,0)}
+function go(t){conf=false;if(t==="home")home();else if(t==="disc")disc();else prof()}
+function head(){return '<div class="top"><span class="logo"><svg viewBox="0 0 120 120" aria-hidden="true">'+FACE.happy+'</svg>t’as la réf ?</span><span class="chip"><svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><use href="#brain"/></svg>'+streak()+' j</span></div>'}
+function dots(){var h="";for(var i=6;i>=0;i--)h+='<i class="dt'+(st.days.indexOf(day()-i)>=0?" on":"")+'"></i>';return h}
+function home(){tab="home";var k=st.seq%L.length,l=L[k],done=st.doneDay===day(),h=head(),s=streak();
+  var m=done?"Bravo, à demain !":s>=2?s+" jours d’affilée, continue !":"Prêt pour ta leçon du jour ?";
+  h+='<div class="msg">'+neuro(done?"party":"happy",92)+'<div class="bubble">'+m+'</div></div>';
+  if(!done)h+='<div class="card hero" style="background:'+col(l.t)+'"><span class="chip">'+ico(T[l.t][1])+T[l.t][0]+'</span><h2>'+l.ti+'</h2><div class="mu">2 min · 3 questions</div><button class="btn alt fit" onclick="start('+k+',true)">Commencer</button></div>';
+  else h+='<div class="card hero" style="background:var(--sciences)"><span class="chip">Leçon du jour</span><h2>Terminée !</h2><div class="mu">Reviens demain pour garder ta série.</div><button class="btn alt fit" onclick="again()">Mode test : une autre leçon</button></div>';
+  h+='<div class="bento"><div class="card bc" style="background:var(--sport)"><div class="mu">Série</div><div class="bn">'+s+' jour'+(s>1?"s":"")+'</div><div class="dts">'+dots()+'</div></div><div class="card bc" style="background:var(--geo)"><div class="mu">Niveau '+lvl()+'</div><div class="bn">'+st.xp+' pts</div><div class="progress" style="flex:none"><div style="width:'+(st.xp%100)+'%"></div></div></div></div>';
+  show(h,true)}
+function again(){st.doneDay=0;save();home()}
+function tg(k,n,c){var on=flt===k;return '<button class="tg" aria-pressed="'+on+'"'+(on?' style="background:'+c+'"':'')+' onclick="setf(\''+k+'\')">'+n+'</button>'}
+function setf(k){flt=k;disc()}
+function disc(){tab="disc";var h='<h1 style="margin-top:0">Découvrir</h1><div class="tags">'+tg("all","Tout","var(--histoire)");
+  for(var k in T)h+=tg(k,T[k][0],col(k));
+  h+='</div><div class="card" style="margin-bottom:18px"><div class="msg" style="margin:0 0 4px">'+neuro("happy",84)+'<div class="bubble">Le saviez-vous ? '+F[fi%F.length]+'</div></div><button class="btn alt fit" onclick="fi++;disc()">Un autre fait</button></div>';
+  L.forEach(function(l,i){if(flt!=="all"&&l.t!==flt)return;var d=st.done[l.id];
+    h+='<button class="card ls" onclick="start('+i+',false)"><span class="tile" style="background:'+col(l.t)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+T[l.t][1]+'"/></svg></span><span><b>'+l.ti+'</b><span class="mu">'+T[l.t][0]+' · '+(d!==undefined?"Terminé "+d+"/3":"À découvrir")+'</span></span></button>'});
+  show(h,true)}
+function prof(){tab="prof";var n=Object.keys(st.done).length,h='<h1 style="margin-top:0">Profil</h1><div class="bento" style="margin-top:0"><div class="card bc" style="background:var(--sport)"><div class="mu">Série</div><div class="bn">'+streak()+' j</div></div><div class="card bc" style="background:var(--geo)"><div class="mu">Points</div><div class="bn">'+st.xp+'</div></div></div><div class="bento"><div class="card bc" style="background:var(--litterature)"><div class="mu">Niveau</div><div class="bn">'+lvl()+'</div></div><div class="card bc" style="background:var(--histoire)"><div class="mu">Leçons</div><div class="bn">'+n+' / '+L.length+'</div></div></div><h2 style="font-size:1.3rem;margin:26px 0 14px">Par matière</h2>';
+  for(var k in T){var tot=L.filter(function(x){return x.t===k}),m=tot.filter(function(x){return st.done[x.id]!==undefined}).length;
+    h+='<div class="pr"><span class="nm">'+T[k][0]+'</span><div class="progress"><div style="width:'+(m/tot.length*100)+'%;background:'+col(k)+'"></div></div><span>'+m+'/'+tot.length+'</span></div>'}
+  h+='<div class="card" style="margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div><h3>Apparence</h3><span class="mu">« Auto » suit ton téléphone.</span></div><div class="seg" role="group" aria-label="Choix du thème">';
+  [["light","Clair"],["dark","Sombre"],["auto","Auto"]].forEach(function(t){h+='<button aria-pressed="'+(theme===t[0])+'" onclick="setTheme(\''+t[0]+'\')">'+t[1]+'</button>'});
+  h+='</div></div><button class="btn alt" style="margin-top:22px" onclick="reset()">'+(conf?"Sûr(e) ? Touche encore pour tout effacer":"Tout recommencer à zéro")+'</button>';
+  show(h,true)}
+function reset(){if(!conf){conf=true;prof();return}st=fresh();save();conf=false;prof()}
+function back(){if(tab==="disc")disc();else home()}
+function start(k,d){cur=L[k];isD=d;
+  show('<button class="back" onclick="back()">← Retour</button><span class="chip" style="background:'+col(cur.t)+'">'+ico(T[cur.t][1])+T[cur.t][0]+'</span><h1>'+cur.ti+'</h1><p>'+cur.l+'</p><button class="btn" onclick="quiz()">Passer au quiz</button>',false)}
+function quiz(){qi=0;score=0;picked=-1;
+  Q=cur.q.map(function(q){return {q:q[0],a:q[1][0],o:q[1].slice().sort(function(){return Math.random()-.5})}});ask()}
+function ask(){var q=Q[qi],pc=(qi+(picked>=0?1:0))/Q.length*100,h='<div class="top" style="gap:12px;justify-content:flex-start"><button class="back" style="margin:0;font-size:1.6rem" aria-label="Quitter le quiz" onclick="back()">×</button><div class="progress" role="progressbar" aria-valuenow="'+Math.round(pc)+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progression du quiz"><div style="width:'+pc+'%;background:'+col(cur.t)+'"></div></div></div><span class="chip" style="background:'+col(cur.t)+'">'+ico(T[cur.t][1])+T[cur.t][0]+'</span><h1 style="font-size:1.7rem">'+q.q+'</h1>';
+  q.o.forEach(function(o,i){var c="answer",m="";if(picked>=0){if(o===q.a){c+=" ok";m="✓"}else if(i===picked){c+=" ko";m="✕"}}
+    h+='<button class="'+c+'" '+(picked>=0?"disabled":'onclick="pick('+i+')"')+'><span>'+o+'</span><b>'+m+'</b></button>'});
+  if(picked>=0){var g=q.o[picked]===q.a;h+='<div class="card fb" style="background:'+(g?"var(--geo)":"var(--sport)")+'">'+(g?"Bravo !":"Pas tout à fait. Réponse : "+q.a)+'</div><button class="btn" onclick="next()">Continuer</button>'}
+  show(h,false)}
+function pick(i){picked=i;if(Q[qi].o[i]===Q[qi].a)score++;ask()}
+function next(){picked=-1;qi++;if(qi<Q.length)ask();else finish()}
+function finish(){var gain=score*10+(score===Q.length?10:0);
+  st.xp+=gain;st.done[cur.id]=Math.max(st.done[cur.id]||0,score);
+  if(isD){if(st.last!==day()){st.streak=(st.last===day()-1)?st.streak+1:1;st.last=day();st.days.push(day());st.days=st.days.slice(-14)}st.doneDay=day();st.seq++}
+  save();
+  var msg=score===3?"Sans faute !":score===2?"Presque parfait.":score===1?"C’est un début, retente !":"Relis la leçon, tu vas y arriver.";
+  show('<div class="center"><span class="pop">'+neuro(score===3?"party":score===2?"happy":"oops",150)+'</span><h1>'+score+' / '+Q.length+'</h1><p>'+msg+'</p><p><b>+'+gain+' pts</b> · série de '+streak()+' jour'+(streak()>1?"s":"")+'</p><button class="btn" onclick="home()">Terminer</button></div>',false)}
+home();
+</script>
+</body>
+</html>
